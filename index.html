@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Juego - N Reinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">♕ N-Reinas</div>
+    <div class="top-actions">Coloca reinas sin que se ataquen — Elige tamaño y modo</div>
+  </header>
+  <div class="wrapper">
+  <main class="container">
+    <h1>Juego: Coloca Reinas (N-Reinas)</h1>
+
+    <div class="game-grid">
+      <aside class="left-panel">
+        <section class="controls">
+          <label>Tamaño:
+            <select id="sizeSelect"></select>
+          </label>
+          <button id="randomSizeBtn" title="Elegir tamaño aleatorio" class="secondary">Aleatorio</button>
+
+          <div class="mode-block">Modo:
+            <label><input type="radio" name="mode" value="strict" checked /> Estricto</label>
+            <label><input type="radio" name="mode" value="lenient" /> Leniente</label>
+          </div>
+
+          <label id="timeLimitLabel" style="display:none">Tiempo límite (s):
+            <input id="timeLimit" type="number" min="5" max="3600" value="60" />
+          </label>
+
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button id="resetBtn">Reiniciar</button>
+            <button id="hintBtn" title="Pedir pista" class="secondary">Pedir pista (max 3)</button>
+            <button id="solveBtn" title="Colocar solución completa" class="secondary">Colocar solución</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="timer">Tiempo: <span id="timer">0.00</span>s</div>
+            <div class="counter">Reinas: <span id="queenCount">0</span>/<span id="queenTarget">8</span></div>
+            <div>Faltan: <span id="queenRemaining">8</span></div>
+            <div class="errors">Errores: <span id="errorCount">0</span></div>
+            <div class="hints">Pistas usadas: <span id="hintCount">0</span>/3</div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="center-panel">
+        <div id="animLayer" class="anim-layer" aria-hidden="true"></div>
+        <section id="message" class="message">Elige el tamaño y comienza colocando reinas haciendo clic en las casillas. Puedes quitar una reina clickeando de nuevo.</section>
+        <div id="board" class="board" aria-label="Tablero de juego"></div>
+      </section>
+
+      <aside class="right-panel">
+        <section class="stats">
+          <div class="best">Mejor tiempo: <span id="bestTime">--</span></div>
+          <div class="best-errors">Mejor errores: <span id="bestErrors">--</span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  </div>
+
+  <!-- Modal de confirmación para pista -->
+  <div id="hintModal" class="modal" role="dialog" aria-hidden="true" style="display:none">
+    <div class="modal-content">
+      <h3>Confirmar pista</h3>
+      <p id="hintText">¿Colocar reina en (fila, columna)?</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button id="hintCancel" class="secondary">Cancelar</button>
+        <button id="hintConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
